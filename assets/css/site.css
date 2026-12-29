@@ -303,7 +303,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .work-card:hover { color: #fff; }
 .work-card:hover img { transform: scale(1.05); }
 @media (min-width: 900px) {
-  .work-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .work-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .work-card .label { left: 20px; right: 16px; bottom: 18px; }
 }
 
@@ -465,7 +465,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .lightbox .lb-prev { left: 12px; top: 50%; translate: 0 -50%; }
 .lightbox .lb-next { right: 12px; top: 50%; translate: 0 -50%; }
 .lightbox .lb-count { position: absolute; top: 24px; left: 20px; font-family: var(--display); letter-spacing: 0.12em; color: var(--teal); }
-@media (max-width: 600px) { .intro-photo { aspect-ratio: 1; } }
 @media (max-width: 600px) { .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 10px; translate: none; } .lightbox img { max-height: 76vh; } .lightbox .lb-cap { bottom: 70px; padding: 0 16px; } }
 
 /* ---------- Home opening animation (site.js) ---------- */
@@ -475,13 +474,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .intro .site-header, .intro .about, .intro .work, .intro .cta, .intro .site-footer,
 .intro .hero h1, .intro .hero .tagline span { opacity: 0; }
 .intro .hero h1, .intro .hero .tagline span { position: relative; z-index: 3; text-shadow: 0 2px 24px rgba(2, 33, 27, 0.55); }
-.intro-photo {
-  position: fixed; left: 50%; top: 50%; z-index: 2; pointer-events: none; opacity: 0;
-  width: min(84vw, 72vh); aspect-ratio: 4 / 3; translate: -50% -50%;
-  border-radius: var(--radius); overflow: hidden;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-}
-.intro-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) saturate(1.1); }
+
 
 /* ---------- 404 ---------- */
 .notfound { text-align: center; padding: var(--space) 0; }
@@ -513,3 +506,37 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .cv-list .when { font-size: 10pt; color: #149a89; }
   .page-head::after { content: "204-997-6747  ·  Montréal · Winnipeg · Yukon  ·  dominiquejuliette.com"; display: block; margin-top: 6pt; font-size: 8.5pt; color: var(--ink-3); }
 }
+
+.work-card h3, .work-list a, .submenu a { text-transform: uppercase; }
+@media (max-width:899px) {
+  .work-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  .work-card .label { left: 6%; right: 6%; bottom: 6%; }
+  .work-card h3 { font-size: 16cqi; }
+}
+@media (max-width:540px) {
+  .work-grid { grid-template-columns: 1fr; gap: 12px; }
+  .work-card { aspect-ratio: 2; }
+  .work-card h3 { font-size: 10cqi; }
+}
+.triptych { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(4px,1vw,16px); }
+.triptych img { width:100%; height:auto; aspect-ratio:1.1; object-fit:cover; border-radius:4px; }
+.triptych > div { overflow:hidden; border-radius:4px; }
+.triptych.count-1 div:first-child img { transform:scale(1.8); transform-origin:22% 42%; object-position:left; }
+.triptych:is(.count-1,.count-2) div:last-child img { transform:scale(1.8); transform-origin:78% 42%; object-position:right; }
+.credits { margin:1rem 0 .4rem; color:var(--ink-2); line-height:1.55; }
+.credits::first-line { color:var(--ink); font-weight:600; }
+.show-more,.viewer button { cursor:pointer; font:inherit; color:var(--teal); background:none; border:none; padding:.5em 0; }
+.show-more { text-decoration:underline; text-underline-offset:.3em; font-weight:600; }
+.show-more:hover,.viewer button:hover { color:var(--pink); }
+html:has(.viewer[open]) { overflow:hidden; }
+.viewer { margin:auto; width:min(92vw,720px); max-height:92dvh; padding:clamp(12px,2vw,22px); color:var(--ink); background:rgba(2,33,27,.89); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:12px; }
+.viewer::backdrop { background:#00151080; }
+.viewer header,.viewer footer:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.viewer strong { font:1.7rem/1 var(--display); }
+.viewer .large { width:100%; height:min(49dvh,470px); object-fit:contain; margin:10px auto; }
+.thumbs:not([hidden]) { display:flex; flex-wrap:wrap; gap:5px; justify-content:center; }
+.viewer .thumbs button { width:calc((100% - 55px)/12); padding:0; opacity:.68; }
+.viewer .thumbs img { width:100%; aspect-ratio:1; object-fit:cover; }
+.viewer .thumbs [aria-current=true] { opacity:1; outline:2px solid var(--pink); }
+.viewer footer { margin-top:10px; }
+@media(max-width:620px){ .viewer .thumbs button { width:calc((100% - 25px)/6); } }
