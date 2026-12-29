@@ -170,7 +170,7 @@
   /* ---- Home opening animation ----
      Background first. The name fades up large in the centre of the screen, grows a
      little, eases back and glides into place. Then Artist / Maker / Designer each do
-     the same over a photo. Then the rest of the page fades in and the ivy grows.
+     the same before the rest of the page fades in.
      Any click, key, scroll or tap skips straight to the end. */
   function runIntro() {
     if (!doc.classList.contains("intro")) return;
@@ -178,8 +178,7 @@
     var h1 = document.querySelector(".hero h1");
     var words = Array.prototype.slice.call(document.querySelectorAll(".hero .tagline span"));
     if (!h1 || !h1.animate) { finishIntro(); return; }
-    var hero = document.querySelector(".hero");
-    var anims = [], photos = [], timers = [], done = false;
+    var anims = [], timers = [], done = false;
 
     function fly(el, scale, delay, dur) {
       var r = el.getBoundingClientRect();
@@ -196,31 +195,15 @@
       anims.push(a);
       return a;
     }
-    function photo(src, delay, dur) {
-      var box = document.createElement("div");
-      box.className = "intro-photo";
-      box.innerHTML = '<img alt="" src="' + src + '">';
-      hero.appendChild(box);
-      photos.push(box);
-      anims.push(box.animate([
-        { opacity: 0, transform: "scale(1.08)" },
-        { opacity: 1, transform: "scale(1.03)", offset: 0.3 },
-        { opacity: 1, transform: "scale(1)", offset: 0.6 },
-        { opacity: 0, transform: "scale(0.98)", offset: 0.82 },
-        { opacity: 0, transform: "scale(0.98)" }
-      ], { duration: dur, delay: delay, fill: "both", easing: "ease-in-out" }));
-    }
-
     var vw = window.innerWidth;
     var r = h1.getBoundingClientRect();
     var nameScale = Math.max(1, Math.min(1.35, (vw * 0.88) / r.width));
-    var NAME_DELAY = 250, NAME_DUR = 2000, W_START = 2050, W_DUR = 1500, W_GAP = 1000;
+    var NAME_DELAY = 250, NAME_DUR = 2700, W_START = 2850, W_DUR = 2100, W_GAP = 1550;
     fly(h1, nameScale, NAME_DELAY, NAME_DUR);
     words.forEach(function (w, i) {
       var wr = w.getBoundingClientRect();
       var s = Math.min(4, (vw * 0.7) / wr.width);
       var d = W_START + i * W_GAP;
-      if (w.getAttribute("data-photo")) photo(w.getAttribute("data-photo"), d, W_DUR);
       fly(w, s, d, W_DUR);
     });
     var total = W_START + (words.length - 1) * W_GAP + W_DUR;
@@ -231,7 +214,6 @@
       done = true;
       timers.forEach(clearTimeout);
       anims.forEach(function (a) { try { a.finish(); } catch (e) {} });
-      photos.forEach(function (p) { p.remove(); });
       finishIntro();
       setTimeout(function () { anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); }, 50);
       ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.removeEventListener(ev, finish); });
@@ -245,10 +227,7 @@
   if (doc.classList.contains("intro")) {
     var go = function () { requestAnimationFrame(runIntro); };
     var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    var pics = Array.prototype.map.call(document.querySelectorAll(".hero .tagline [data-photo]"), function (w) {
-      return new Promise(function (res) { var im = new Image(); im.onload = im.onerror = res; im.src = w.getAttribute("data-photo"); });
-    });
-    Promise.race([Promise.all([ready].concat(pics)), new Promise(function (res) { setTimeout(res, 1500); })]).then(go);
+    Promise.race([ready, new Promise(function (res) { setTimeout(res, 1500); })]).then(go);
   }
 
   /* ---- Footer year ---- */
@@ -256,4 +235,68 @@
   if (y) y.textContent = new Date().getFullYear();
 
   doc.classList.add("js");
+})();
+
+(function () {
+  const dialog = document.querySelector('dialog.viewer');
+  if (!dialog) return;
+  const [close, prev, pause, next] = dialog.querySelectorAll('button');
+  const main = dialog.querySelector('.large');
+  const strip = dialog.querySelector('.thumbs');
+  const title = dialog.querySelector('strong');
+  let photos, index, timer, playing;
+  function schedule() {
+    clearInterval(timer);
+    if (playing && dialog.open && !document.hidden) timer = setInterval(() => show(index + 1), 4000);
+    pause.textContent = playing ? 'Pause' : 'Play';
+  }
+  function show(i) {
+    index = (i + photos.length) % photos.length;
+    main.src = photos[index].replace('-800.webp', '-1600.webp');
+    main.alt = title.textContent + ', photo ' + (index + 1);
+    dialog.querySelector('footer span').textContent = (index + 1) + ' / ' + photos.length;
+    const start = Math.floor(index / 12) * 12;
+    if (strip.dataset.start !== String(start)) {
+      strip.dataset.start = start;
+      strip.replaceChildren();
+      photos.slice(start, start + 12).forEach((url, n) => {
+        const button = document.createElement('button');
+        const img = new Image();
+        img.src = url;
+        img.alt = 'Show photo ' + (start + n + 1);
+        button.append(img);
+        button.onclick = () => show(start + n);
+        strip.append(button);
+      });
+    }
+    Array.from(strip.children).forEach((b,n) => b.setAttribute('aria-current', String(start+n === index)));
+    schedule();
+  }
+  document.querySelectorAll('.show-more').forEach(button => {
+    button.onclick = () => {
+      photos = button.dataset.images.split(' ');
+      title.textContent = button.getAttribute('aria-label').replace(/^More from /,'');
+      delete strip.dataset.start;
+      playing = photos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      strip.hidden = dialog.querySelector('footer').hidden = photos.length === 1;
+      dialog.showModal();
+      show(photos.length > 3 ? 3 : 0);
+    };
+  });
+  close.onclick = () => dialog.close();
+  dialog.onclose = () => clearInterval(timer);
+  dialog.onclick = e => {
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+      if (e.target === dialog) dialog.close();
+    }
+  };
+  prev.onclick = () => show(index - 1);
+  next.onclick = () => show(index + 1);
+  pause.onclick = () => { playing = !playing; schedule(); };
+  dialog.onkeydown = e => {
+    if (e.key === 'ArrowLeft') prev.click();
+    if (e.key === 'ArrowRight') next.click();
+  };
+  document.addEventListener('visibilitychange', schedule);
 })();
