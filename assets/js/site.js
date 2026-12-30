@@ -198,7 +198,7 @@
     var vw = window.innerWidth;
     var r = h1.getBoundingClientRect();
     var nameScale = Math.max(1, Math.min(1.35, (vw * 0.88) / r.width));
-    var NAME_DELAY = 250, NAME_DUR = 2700, W_START = 2850, W_DUR = 2100, W_GAP = 1550;
+    var NAME_DELAY = 100, NAME_DUR = 2350, W_START = 2350, W_DUR = 2100, W_GAP = 1550;
     fly(h1, nameScale, NAME_DELAY, NAME_DUR);
     words.forEach(function (w, i) {
       var wr = w.getBoundingClientRect();
