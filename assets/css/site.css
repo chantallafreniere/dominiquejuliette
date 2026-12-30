@@ -519,12 +519,12 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .triptych > div { overflow:hidden; border-radius:4px; }
 .triptych.count-1 div:first-child img { transform:scale(1.8); transform-origin:22% 42%; object-position:left; }
 .triptych:is(.count-1,.count-2) div:last-child img { transform:scale(1.8); transform-origin:78% 42%; object-position:right; }
-.credits { margin:1rem 0 .4rem; color:var(--ink-2); line-height:1.55; }
 .block-head.project-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem clamp(12px,1.6vw,24px); }
 .project-line h2 { font-size:clamp(2rem,4vw,3.7rem); }
 .project-credit { margin:0; color:var(--ink); font-size:clamp(.86rem,1.35vw,1.06rem); font-weight:600; }
-.project-line .show-more { margin-left:auto; flex:none; }
-.photo-by { color:var(--teal-soft); font-size:.82rem; margin:0; }
+.credit-end { white-space:nowrap; }
+.project-line .show-more { margin-left:.75em; padding-block:.3em; }
+.photo-by { color:var(--teal-soft); font-size:.82rem; margin:.65rem 0 0; }
 .project-note,.film-divider { margin:0 0 1.5rem; }
 .film-divider { border:0; border-top:1px solid var(--line); margin-top:2rem; }
 @media(max-width:760px){
