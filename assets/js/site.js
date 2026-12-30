@@ -280,7 +280,7 @@
       playing = photos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
       strip.hidden = dialog.querySelector('footer').hidden = photos.length === 1;
       dialog.showModal();
-      show(photos.length > 3 ? 3 : 0);
+      show(button.closest('.production') && photos.length > 3 ? 3 : 0);
     };
   });
   close.onclick = () => dialog.close();
