@@ -198,7 +198,7 @@
     var vw = window.innerWidth;
     var r = h1.getBoundingClientRect();
     var nameScale = Math.max(1, Math.min(1.35, (vw * 0.88) / r.width));
-    var NAME_DELAY = 100, NAME_DUR = 2350, W_START = 2350, W_DUR = 2100, W_GAP = 1550;
+    var NAME_DELAY = 100, NAME_DUR = 1350, W_START = 1350, W_DUR = 1100, W_GAP = 810;
     fly(h1, nameScale, NAME_DELAY, NAME_DUR);
     words.forEach(function (w, i) {
       var wr = w.getBoundingClientRect();
@@ -207,7 +207,7 @@
       fly(w, s, d, W_DUR);
     });
     var total = W_START + (words.length - 1) * W_GAP + W_DUR;
-    timers.push(setTimeout(finish, total - 350));
+    timers.push(setTimeout(finish, total));
 
     function finish() {
       if (done) return;
