@@ -265,10 +265,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 .portrait { position: relative; margin: 0; }
 .portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 999px 999px var(--radius) var(--radius); }
-.portrait::before {
-  content: ""; position: absolute; inset: 10px -10px -10px 10px; z-index: -1; pointer-events: none;
-  border: 2px solid var(--pink); border-radius: 999px 999px var(--radius) var(--radius);
-}
 /* Phones: size the photo by the screen height so it shows without scrolling */
 @media (max-width: 899px) { .portrait { width: min(100% - 12px, 44svh, 440px); } }
 /* Desktop: two columns. The photo is as large as fits between the hero and the bottom
@@ -434,8 +430,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .cv-download { margin: -6px auto 18px; }
 
 /* ---------- Contact ---------- */
-.contact-grid { display: grid; gap: clamp(28px, 5vw, 64px); padding-bottom: var(--space); }
-@media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.contact-grid { padding-bottom: var(--space); }
+.contact-grid > div { max-width: 700px; margin-inline: auto; }
 .contact-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 18px; }
 .contact-list small { display: block; font-family: var(--display); letter-spacing: 0.18em; color: var(--teal); font-size: 1rem; }
 .contact-list .big { font-family: var(--display); font-size: clamp(2rem, 3vw + 1rem, 3rem); color: var(--ink); line-height: 1; text-decoration: none; letter-spacing: 0.02em; }
@@ -450,7 +446,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 .contact-form textarea { min-height: 150px; resize: vertical; }
 .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--pink); }
-.contact-photo img { border-radius: var(--radius); width: 100%; }
 .form-status { margin: 4px 0 0; font-size: 0.95rem; color: var(--teal-soft); min-height: 1.4em; }
 .form-status.error { color: var(--pink); }
 
