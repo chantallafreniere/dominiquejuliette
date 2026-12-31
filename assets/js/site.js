@@ -253,7 +253,10 @@
   }
   function show(i) {
     index = (i + photos.length) % photos.length;
-    main.src = photos[index].replace('-800.webp', '-1600.webp');
+    const preview = photos[index];
+    const large = preview.replace('/productions/', '/productions/large/').replace(/\.jpg$/, '.webp');
+    main.src = /\/productions\/(Oz-\d+-\d+\.webp|(?:anastasia-kelly|charlie-kelly|fiddler-kelly|hadestown-kelly|spamalot)-\d+\.jpg)$/.test(preview)
+      ? large : preview.replace('-800.webp', '-1600.webp');
     if (credit) {
       credit.textContent = photos[index].includes('-kelly-') ? 'Mark Kelly Photography' : photographer;
       credit.hidden = !credit.textContent;
