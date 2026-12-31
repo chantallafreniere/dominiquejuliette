@@ -244,7 +244,8 @@
   const main = dialog.querySelector('.large');
   const strip = dialog.querySelector('.thumbs');
   const title = dialog.querySelector('strong');
-  let photos, index, timer, playing;
+  const credit = dialog.querySelector('.viewer-credit');
+  let photos, index, timer, playing, photographer;
   function schedule() {
     clearInterval(timer);
     if (playing && dialog.open && !document.hidden) timer = setInterval(() => show(index + 1), 4000);
@@ -253,6 +254,10 @@
   function show(i) {
     index = (i + photos.length) % photos.length;
     main.src = photos[index].replace('-800.webp', '-1600.webp');
+    if (credit) {
+      credit.textContent = photos[index].includes('-kelly-') ? 'Mark Kelly Photography' : photographer;
+      credit.hidden = !credit.textContent;
+    }
     main.alt = title.textContent + ', photo ' + (index + 1);
     dialog.querySelector('footer span').textContent = (index + 1) + ' / ' + photos.length;
     const start = Math.floor(index / 12) * 12;
@@ -275,6 +280,7 @@
   document.querySelectorAll('.show-more').forEach(button => {
     button.onclick = () => {
       photos = button.dataset.images.split(' ');
+      photographer = button.dataset.credit || '';
       title.textContent = button.getAttribute('aria-label').replace(/^More from /,'');
       delete strip.dataset.start;
       playing = photos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
